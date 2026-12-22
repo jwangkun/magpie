@@ -1,0 +1,18 @@
+scripts:
+  setup: ./scripts/orca-vm/instabox-setup.sh
+
+environmentRecipes:
+  - id: instabox
+    name: Instabox
+    description: A new Instabox cloud machine for each workspace, from the agent-browser template, reached over SSH. Needs the instabox CLI, signed in.
+    create: ./scripts/orca-vm/instabox-create.sh
+    suspend: ./scripts/orca-vm/instabox-suspend.sh
+    resume: ./scripts/orca-vm/instabox-resume.sh
+    destroy: ./scripts/orca-vm/instabox-destroy.sh
+    timeoutSeconds:
+      create: 1200
+      suspend: 120
+      resume: 300
+      destroy: 120
+    passEnv:
+      - 'INSTABOX_*'
